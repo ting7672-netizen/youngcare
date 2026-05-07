@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>가족돌봄청소년 진단 체크리스트 — 우미희망케어</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-50: #EAF3DE;
+    --green-100: #C0DD97;
+    --green-400: #639922;
+    --green-600: #3B6D11;
+    --green-800: #27500A;
+    --red-50: #FCEBEB;
+    --red-100: #F7C1C1;
+    --red-400: #E24B4A;
+    --red-600: #A32D2D;
+    --gray-50: #F8F7F4;
+    --gray-100: #EEECE6;
+    --gray-200: #D8D5CC;
+    --gray-500: #7A7870;
+    --gray-700: #444441;
+    --gray-900: #1C1C1A;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --font-sans: 'Noto Sans KR', sans-serif;
+    --font-serif: 'Noto Serif KR', serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--gray-50);
+    color: var(--gray-900);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 520px;
+  }
+
+  /* Top bar */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2.5rem;
+    padding: 0 2px;
+  }
+  .topbar-logos {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .topbar-logo {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--gray-500);
+  }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green-400); }
+  .divider-v { width: 1px; height: 12px; background: var(--gray-200); }
+  .year-badge {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--green-400);
+    background: var(--green-50);
+    padding: 4px 10px;
+    border-radius: 99px;
+    letter-spacing: 0.04em;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+  .header-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--green-400);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  .header-title {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--gray-900);
+    line-height: 1.35;
+    margin-bottom: 10px;
+  }
+  .header-sub {
+    font-size: 13px;
+    color: var(--gray-500);
+    line-height: 1.6;
+  }
+
+  /* Progress */
+  .prog-wrap {
+    margin-bottom: 1.75rem;
+  }
+  .prog-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .prog-label { font-size: 12px; color: var(--gray-500); }
+  .prog-count { font-size: 12px; font-weight: 500; color: var(--green-400); }
+  .prog-bar {
+    height: 3px;
+    background: var(--gray-100);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%;
+    background: var(--green-400);
+    border-radius: 99px;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* History */
+  .history { margin-bottom: 1rem; }
+  .hist-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 14px;
+    background: white;
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius-sm);
+    margin-bottom: 5px;
+    animation: slideIn 0.25s ease;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hist-q { font-size: 12px; color: var(--gray-500); flex: 1; padding-right: 12px; line-height: 1.4; }
+  .hist-a { font-size: 12px; font-weight: 500; white-space: nowrap; }
+  .hist-a.yes { color: var(--green-400); }
+  .hist-a.no { color: var(--red-400); }
+
+  /* Question card */
+  .q-card {
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    padding: 2rem 1.75rem;
+    margin-bottom: 1rem;
+    animation: fadeUp 0.3s ease;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 1.25rem;
+  }
+  .q-num {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--green-600);
+    background: var(--green-50);
+    padding: 3px 10px;
+    border-radius: 99px;
+    letter-spacing: 0.04em;
+  }
+  .q-tag-req {
+    font-size: 11px;
+    color: var(--green-600);
+    background: var(--green-50);
+    border: 1px solid var(--green-100);
+    padding: 2px 8px;
+    border-radius: 99px;
+  }
+  .q-tag-opt {
+    font-size: 11px;
+    color: #185FA5;
+    background: #E6F1FB;
+    border: 1px solid #B5D4F4;
+    padding: 2px 8px;
+    border-radius: 99px;
+  }
+  .q-text {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--gray-900);
+    line-height: 1.55;
+    margin-bottom: 0.5rem;
+  }
+  .q-sub {
+    font-size: 12px;
+    color: var(--gray-500);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    padding: 8px 12px;
+    background: var(--gray-50);
+    border-radius: var(--radius-sm);
+    border-left: 2px solid var(--green-100);
+    border-radius: 0;
+  }
+  .q-sub-spacer { margin-bottom: 1.5rem; }
+
+  /* Answer buttons */
+  .btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .ans-btn {
+    padding: 14px 0;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--gray-200);
+    background: var(--gray-50);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--gray-700);
+    cursor: pointer;
+    font-family: var(--font-sans);
+    transition: all 0.15s ease;
+    letter-spacing: 0.01em;
+  }
+  .ans-btn:hover { transform: translateY(-1px); }
+  .ans-btn.yes:hover {
+    background: var(--green-50);
+    border-color: var(--green-100);
+    color: var(--green-600);
+  }
+  .ans-btn.no:hover {
+    background: var(--red-50);
+    border-color: var(--red-100);
+    color: var(--red-600);
+  }
+  .ans-btn:active { transform: scale(0.98); }
+
+  /* Loading */
+  .loading-card {
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    padding: 3rem 2rem;
+    text-align: center;
+    animation: fadeUp 0.3s ease;
+  }
+  .spinner-wrap { margin-bottom: 1.5rem; }
+  .spinner {
+    width: 36px;
+    height: 36px;
+    border: 2.5px solid var(--green-50);
+    border-top-color: var(--green-400);
+    border-radius: 50%;
+    animation: spin 0.75s linear infinite;
+    margin: 0 auto;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--gray-900);
+    margin-bottom: 6px;
+  }
+  .loading-sub {
+    font-size: 13px;
+    color: var(--gray-500);
+    line-height: 1.6;
+  }
+
+  /* Result */
+  .result-card {
+    border-radius: var(--radius-lg);
+    padding: 2.25rem 1.75rem;
+    text-align: center;
+    animation: fadeUp 0.4s ease;
+  }
+  .result-card.eligible {
+    background: white;
+    border: 1px solid var(--green-100);
+  }
+  .result-card.not-eligible {
+    background: white;
+    border: 1px solid var(--red-100);
+  }
+  .result-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    margin: 0 auto 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .result-card.eligible .result-icon { background: var(--green-50); }
+  .result-card.not-eligible .result-icon { background: var(--red-50); }
+  .result-icon svg { width: 26px; height: 26px; }
+  .result-title {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .result-card.eligible .result-title { color: var(--green-800); }
+  .result-card.not-eligible .result-title { color: var(--red-600); }
+  .result-desc {
+    font-size: 13px;
+    line-height: 1.75;
+    margin-bottom: 1.75rem;
+  }
+  .result-card.eligible .result-desc { color: var(--green-600); }
+  .result-card.not-eligible .result-desc { color: var(--red-600); }
+
+  .apply-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 28px;
+    background: var(--green-400);
+    color: white;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    font-family: var(--font-sans);
+    transition: background 0.15s;
+    margin-bottom: 12px;
+  }
+  .apply-btn:hover { background: var(--green-600); }
+  .apply-btn svg { width: 14px; height: 14px; }
+
+  .contact-box {
+    margin-top: 1.25rem;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    line-height: 1.7;
+    text-align: left;
+  }
+  .result-card.eligible .contact-box {
+    background: var(--green-50);
+    color: var(--green-600);
+  }
+  .result-card.not-eligible .contact-box {
+    background: var(--red-50);
+    color: var(--red-600);
+  }
+  .contact-box strong { font-weight: 700; }
+
+  .restart-btn {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 11px 0;
+    background: transparent;
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    color: var(--gray-500);
+    cursor: pointer;
+    font-family: var(--font-sans);
+    transition: all 0.15s;
+  }
+  .restart-btn:hover { background: var(--gray-50); color: var(--gray-700); }
+
+  /* Footer */
+  .footer {
+    margin-top: 3rem;
+    text-align: center;
+    font-size: 11px;
+    color: var(--gray-500);
+    line-height: 1.8;
+  }
+
+  @media (max-width: 480px) {
+    body { padding: 1.5rem 1rem 3rem; }
+    .header-title { font-size: 24px; }
+    .q-text { font-size: 16px; }
+    .q-card { padding: 1.5rem 1.25rem; }
+    .result-card { padding: 1.75rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <div class="topbar">
+    <div class="topbar-logos">
+      <div class="topbar-logo"><div class="dot"></div> 우미희망재단</div>
+      <div class="divider-v"></div>
+      <div class="topbar-logo"><div class="dot"></div> 세이브더칠드런</div>
+    </div>
+    <div class="year-badge">2025</div>
+  </div>
+
+  <div class="header">
+    <p class="header-label">진단 체크리스트</p>
+    <h1 class="header-title">가족돌봄청소년<br>우미희망케어</h1>
+    <p class="header-sub">아래 질문에 답해주시면<br>지원 대상 여부를 확인해 드려요.</p>
+  </div>
+
+  <div class="prog-wrap">
+    <div class="prog-info">
+      <span class="prog-label">진행 현황</span>
+      <span class="prog-count" id="pl">0 / 6</span>
+    </div>
+    <div class="prog-bar"><div class="prog-fill" id="pf" style="width:0%"></div></div>
+  </div>
+
+  <div class="history" id="hist"></div>
+  <div id="main"></div>
+
+  <footer class="footer">
+    <p>세이브더칠드런 광주아동권리센터</p>
+    <p>062-942-5626 · sumin.han@sc.or.kr</p>
+    <p style="margin-top:6px; font-size:10px; color:#B4B2A9;">접수 기간 ~2025.09.12. / 모집 인원 15명</p>
+  </footer>
+
+</div>
+
+<script>
+const questions = [
+  { id:1, text:"본인의 나이가 만 11세 ~ 만 18세 사이인가요?", tag:"required", sub:null },
+  { id:2, text:"광주광역시에 거주하고 있나요?", tag:"required", sub:null },
+  { id:3, text:"돌봄을 받는 가족이 조부모, 부모, 형제자매 등에 해당하나요?", tag:"required", sub:null },
+  { id:4, text:"돌봄을 받는 가족이 신체적·정신적 장애나 질병이 있나요?", tag:"optional", sub:"4~6번 항목 중 1개 이상 해당되면 됩니다." },
+  { id:5, text:"본인이 직접 가족을 돌보거나, 생계의 일부·전부를 책임지고 있나요?", tag:"optional", sub:null },
+  { id:6, text:"본인이 없으면 가족이 일상생활을 유지하기 어려운가요?", tag:"optional", sub:null }
+];
+
+let current = 0;
+let answers = [];
+
+function render() {
+  updateProg();
+  if (current < questions.length) {
+    showQuestion();
+  } else {
+    showLoading();
+  }
+}
+
+function updateProg() {
+  const pct = Math.round(current / questions.length * 100);
+  document.getElementById('pf').style.width = pct + '%';
+  document.getElementById('pl').textContent = current + ' / ' + questions.length;
+}
+
+function showQuestion() {
+  const q = questions[current];
+  const tagHtml = q.tag === 'required'
+    ? '<span class="q-tag-req">필수 항목</span>'
+    : '<span class="q-tag-opt">선택 항목</span>';
+  const subHtml = q.sub
+    ? `<p class="q-sub">${q.sub}</p>`
+    : '<div class="q-sub-spacer"></div>';
+
+  document.getElementById('main').innerHTML = `
+    <div class="q-card">
+      <div class="q-meta">
+        <span class="q-num">${q.id}번</span>
+        ${tagHtml}
+      </div>
+      <p class="q-text">${q.text}</p>
+      ${subHtml}
+      <div class="btn-row">
+        <button class="ans-btn yes" onclick="answer(true)">네, 해당해요</button>
+        <button class="ans-btn no" onclick="answer(false)">아니요</button>
+      </div>
+    </div>`;
+}
+
+function answer(val) {
+  answers.push(val);
+  addHistory(questions[current], val);
+  current++;
+  render();
+}
+
+function addHistory(q, val) {
+  const h = document.getElementById('hist');
+  const div = document.createElement('div');
+  div.className = 'hist-item';
+  div.innerHTML = `<span class="hist-q">${q.id}. ${q.text}</span><span class="hist-a ${val ? 'yes' : 'no'}">${val ? '해당' : '미해당'}</span>`;
+  h.appendChild(div);
+}
+
+function showLoading() {
+  document.getElementById('main').innerHTML = `
+    <div class="loading-card">
+      <div class="spinner-wrap"><div class="spinner"></div></div>
+      <p class="loading-title">잠시만 기다려주세요</p>
+      <p class="loading-sub">우미희망케어 대상자인지<br>판단하고 있어요</p>
+    </div>`;
+  setTimeout(showResult, 2400);
+}
+
+function showResult() {
+  const req = answers[0] && answers[1] && answers[2];
+  const opt = answers[3] || answers[4] || answers[5];
+  const eligible = req && opt;
+
+  document.getElementById('pf').style.width = '100%';
+  document.getElementById('pl').textContent = '6 / 6';
+
+  if (eligible) {
+    document.getElementById('main').innerHTML = `
+      <div class="result-card eligible">
+        <div class="result-icon">
+          <svg viewBox="0 0 26 26" fill="none" stroke="${getComputedStyle(document.documentElement).getPropertyValue('--green-400') || '#639922'}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 7 10 19 4 13"/>
+          </svg>
+        </div>
+        <p class="result-title">지원 대상에 해당합니다</p>
+        <p class="result-desc">필수 항목(1~3번)과 선택 항목(4~6번)을<br>모두 충족하셨어요.<br>아래 버튼을 눌러 신청서를 작성해 주세요.</p>
+        <a class="apply-btn" href="https://www.sc.or.kr" target="_blank">
+          <svg viewBox="0 0 14 14" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h10M7 2l5 5-5 5"/></svg>
+          신청서 작성하러 가기
+        </a>
+        <div class="contact-box">
+          <strong>문의</strong><br>
+          세이브더칠드런 광주아동권리센터<br>
+          062-942-5626 · sumin.han@sc.or.kr<br>
+          접수 기간: ~2025.09.12. (쌍시 접수)
+        </div>
+        <button class="restart-btn" onclick="restart()">처음부터 다시하기</button>
+      </div>`;
+  } else if (!req) {
+    const missing = [];
+    if (!answers[0]) missing.push('나이(만 11~18세)');
+    if (!answers[1]) missing.push('거주지(광주광역시)');
+    if (!answers[2]) missing.push('가족 관계 조건');
+    document.getElementById('main').innerHTML = `
+      <div class="result-card not-eligible">
+        <div class="result-icon">
+          <svg viewBox="0 0 26 26" fill="none" stroke="#E24B4A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="7" x2="7" y2="19"/><line x1="7" y1="7" x2="19" y2="19"/>
+          </svg>
+        </div>
+        <p class="result-title">필수 조건을 충족하지 못했어요</p>
+        <p class="result-desc">1~3번 필수 항목은 모두 해당되어야 합니다.<br>미충족 항목: <strong>${missing.join(', ')}</strong></p>
+        <div class="contact-box">
+          기타 사항은 공고문을 확인하시거나<br>
+          <strong>세이브더칠드런 광주아동권리센터</strong>에 별도 문의해 주세요.<br>
+          062-942-5626 · sumin.han@sc.or.kr
+        </div>
+        <button class="restart-btn" onclick="restart()">처음부터 다시하기</button>
+      </div>`;
+  } else {
+    document.getElementById('main').innerHTML = `
+      <div class="result-card not-eligible">
+        <div class="result-icon">
+          <svg viewBox="0 0 26 26" fill="none" stroke="#E24B4A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="7" x2="7" y2="19"/><line x1="7" y1="7" x2="19" y2="19"/>
+          </svg>
+        </div>
+        <p class="result-title">선택 항목을 충족하지 못했어요</p>
+        <p class="result-desc">4~6번 항목 중 최소 1개 이상<br>해당되어야 지원이 가능합니다.</p>
+        <div class="contact-box">
+          기타 사항은 공고문을 확인하시거나<br>
+          <strong>세이브더칠드런 광주아동권리센터</strong>에 별도 문의해 주세요.<br>
+          062-942-5626 · sumin.han@sc.or.kr
+        </div>
+        <button class="restart-btn" onclick="restart()">처음부터 다시하기</button>
+      </div>`;
+  }
+}
+
+function restart() {
+  current = 0;
+  answers = [];
+  document.getElementById('hist').innerHTML = '';
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
